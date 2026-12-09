@@ -196,7 +196,18 @@
                                     {{ $det->cantidad }}x {{ $det->producto?->nombre }}@if(!$loop->last), @endif
                                 @endforeach
                             </td>
-                            <td><span class="badge badge-estado">{{ $pedido->estado }}</span></td>
+                            <td>
+                                <form method="POST" action="{{ route('catalogo.pedidos.estado', $pedido) }}" style="display:flex; gap:0.4rem; align-items:center;">
+                                    @csrf
+                                    @method('PATCH')
+                                    <select name="estado" style="width:auto; padding:0.35rem 0.5rem;">
+                                        @foreach(\App\Models\Pedido::ESTADOS as $estado)
+                                            <option value="{{ $estado }}" @selected($pedido->estado === $estado)>{{ ucfirst($estado) }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="submit" class="btn btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.82rem;">Guardar</button>
+                                </form>
+                            </td>
                             <td><strong>${{ number_format($pedido->total_cop, 0, ',', '.') }}</strong></td>
                         </tr>
                     @endforeach

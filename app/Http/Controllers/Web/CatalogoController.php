@@ -11,6 +11,7 @@ use App\Services\TrmService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -115,5 +116,18 @@ class CatalogoController extends Controller
         return redirect()
             ->route('catalogo.index')
             ->with('exito', "¡Pedido #{$pedido->id} creado con éxito! Total: $" . number_format($pedido->total_cop, 0, ',', '.') . ' COP.');
+    }
+
+    public function cambiarEstadoPedido(Request $request, Pedido $pedido): RedirectResponse
+    {
+        $datos = $request->validate([
+            'estado' => ['required', 'string', Rule::in(Pedido::ESTADOS)],
+        ]);
+
+        $pedido->update(['estado' => $datos['estado']]);
+
+        return redirect()
+            ->route('catalogo.index')
+            ->with('exito', "Estado del pedido #{$pedido->id} actualizado a '{$pedido->estado}'.");
     }
 }
