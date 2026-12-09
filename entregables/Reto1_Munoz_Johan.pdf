@@ -1,0 +1,49 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [5 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj
+5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
+6 0 obj << /Length 3246 >> stream
+BT /F2 16 Tf 0.070 0.140 0.280 rg 50 745 Td (Reto 1: Consumo de API Externa \(TRM Colombia\)) Tj ET
+BT /F1 10 Tf 0.350 0.380 0.430 rg 50 725 Td (Aprendiz: Johan Smith Mu\361oz Castiblanco \267 Ficha: 3478023 \267 Programa: ADSO \(SENA\)) Tj ET
+BT /F1 10 Tf 0.350 0.380 0.430 rg 50 710 Td (Proyecto: Distribuidora Andina \267 Servicio: App\\Services\\TrmService \267 Vista: /catalogo) Tj ET
+BT /F2 12 Tf 0.050 0.350 0.200 rg 50 675 Td (1. Vista Blade funcionando con la API externa \(datos.gov.co\)) Tj ET
+0.970 0.980 0.990 rg 0.820 0.850 0.890 RG 50 445 512 220 re B
+BT /F2 12 Tf 0.100 0.100 0.100 rg 65 645 Td (Distribuidora Andina - Cat\341logo \(COP y USD\)) Tj ET
+0.920 0.990 0.960 rg 0.060 0.720 0.500 RG 65 595 482 38 re B
+BT /F2 10 Tf 0.020 0.370 0.270 rg 75 618 Td (Tasa Representativa del Mercado \(TRM\) del d\355a) Tj ET
+BT /F1 9 Tf 0.020 0.370 0.270 rg 75 603 Td (1 USD = $3.490,52 COP \267 Vigencia: 2026-12-09 \267 Fuente: datos.gov.co) Tj ET
+BT /F2 9 Tf 0.300 0.350 0.400 rg 70 575 Td (SKU         Producto                          Stock     Precio \(COP\)    Precio \(USD\)) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 70 555 Td (ASEO-001    Detergente L\355quido 1L         50 uds    $14.500         $4.15 USD) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 70 535 Td (ASEO-002    Cloro Desinfectante 2L        80 uds    $8.900          $2.55 USD) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 70 515 Td (CAFE-001    Caf\351 Molido Tradicional 500g  35 uds    $22.000         $6.30 USD) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 70 495 Td (CAFE-002    Az\372car Morena 1Kg             100 uds   $6.500          $1.86 USD) Tj ET
+BT /F2 12 Tf 0.650 0.120 0.120 rg 50 410 Td (2. Vista Blade cuando la API externa falla \(URL incorrecta o ca\355da\)) Tj ET
+0.970 0.980 0.990 rg 0.820 0.850 0.890 RG 50 210 512 190 re B
+BT /F2 12 Tf 0.100 0.100 0.100 rg 65 380 Td (Distribuidora Andina - Cat\341logo \(COP y USD\)) Tj ET
+0.990 0.940 0.940 rg 0.930 0.260 0.260 RG 65 325 482 44 re B
+BT /F2 10 Tf 0.600 0.100 0.100 rg 75 353 Td (Servicio externo de TRM no disponible) Tj ET
+BT /F1 9 Tf 0.600 0.100 0.100 rg 75 336 Td (No pudimos consultar la tasa del d\363lar en este momento. Puedes seguir viendo los) Tj ET
+BT /F1 9 Tf 0.600 0.100 0.100 rg 75 327 Td (precios en pesos colombianos \(COP\) e intentar m\341s tarde.) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 70 300 Td (ASEO-001    Detergente L\355quido 1L             50 uds    $14.500         No disponible) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 70 280 Td (ASEO-002    Cloro Desinfectante 2L            80 uds    $8.900          No disponible) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 70 260 Td (CAFE-001    Caf\351 Molido Tradicional 500g      35 uds    $22.000         No disponible) Tj ET
+BT /F2 11 Tf 0.100 0.100 0.100 rg 50 175 Td (Detalles t\351cnicos implementados:) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 50 157 Td (- URL externa guardada en .env \(API_TRM_URL\) y config/services.php \(services.trm.url\).) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 50 142 Td (- Cliente HTTP con Http::timeout\(10\), manejo de failed\(\) y try/catch para evitar errores 500.) Tj ET
+BT /F1 9 Tf 0.100 0.100 0.100 rg 50 127 Td (- Cach\351 de 10 minutos con Cache::put\(\) solo cuando la respuesta externa es v\341lida.) Tj ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000450 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+3748
+%%EOF

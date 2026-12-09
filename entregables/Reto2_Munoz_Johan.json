@@ -1,0 +1,253 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4789-9012-34567890abcd",
+    "name": "Distribuidora Andina API - Johan Muñoz (Ficha 3478023)",
+    "description": "Colección de Postman (v2.1) para el Taller Laravel ADSO. Incluye login con Sanctum, CRUD de productos, validación 422, clientes y pedidos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Estado de la API",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/estado",
+          "host": ["{{base_url}}"],
+          "path": ["api", "estado"]
+        }
+      }
+    },
+    {
+      "name": "2. Login Vendedor (Genera Token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) {",
+              "    pm.collectionVariables.set('token', json.token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"vendedor@andina.co\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "login"]
+        }
+      }
+    },
+    {
+      "name": "3. Listar Productos (con filtro)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/productos?buscar=Café&precio_max=30000",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "productos"],
+          "query": [
+            { "key": "buscar", "value": "Café" },
+            { "key": "precio_max", "value": "30000" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Ver un Producto",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/productos/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "productos", "1"]
+        }
+      }
+    },
+    {
+      "name": "5. Crear Producto (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Limpiavidrios Spray 500ml\",\n  \"sku\": \"ASEO-010\",\n  \"precio_cop\": 9500,\n  \"stock\": 30,\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/productos",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "productos"]
+        }
+      }
+    },
+    {
+      "name": "6. Crear Producto Inválido (422 Unprocessable)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"\",\n  \"precio_cop\": -500\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/productos",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "productos"]
+        }
+      }
+    },
+    {
+      "name": "7. Actualizar Producto (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Detergente Líquido 1L (Nuevo)\",\n  \"precio_cop\": 15200,\n  \"stock\": 45\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/productos/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "productos", "1"]
+        }
+      }
+    },
+    {
+      "name": "8. Eliminar Producto (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/productos/7",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "productos", "7"]
+        }
+      }
+    },
+    {
+      "name": "9. Registrar Cliente (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Cafetería Central\",\n  \"nit_o_cedula\": \"901444555-3\",\n  \"telefono\": \"3157778899\",\n  \"departamento\": \"Valle del Cauca\",\n  \"ciudad\": \"Cali\",\n  \"direccion\": \"Av. 6N # 24-10\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/clientes",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "clientes"]
+        }
+      }
+    },
+    {
+      "name": "10. Crear Pedido con Varios Productos (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente_id\": 1,\n  \"items\": [\n    { \"producto_id\": 1, \"cantidad\": 2 },\n    { \"producto_id\": 4, \"cantidad\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/pedidos",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "pedidos"]
+        }
+      }
+    },
+    {
+      "name": "11. Listar Pedidos del Vendedor",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/pedidos",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "pedidos"]
+        }
+      }
+    },
+    {
+      "name": "12. Cambiar Estado del Pedido (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"confirmado\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/pedidos/1/estado",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "pedidos", "1", "estado"]
+        }
+      }
+    }
+  ]
+}
