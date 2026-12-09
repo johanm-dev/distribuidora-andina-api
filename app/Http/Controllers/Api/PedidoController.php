@@ -7,18 +7,20 @@ use App\Http\Requests\CambiarEstadoPedidoRequest;
 use App\Http\Requests\StorePedidoRequest;
 use App\Http\Resources\PedidoResource;
 use App\Models\Pedido;
-use App\Models\Producto;
+use App\Services\PedidoService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\DB;
 
 class PedidoController extends Controller
 {
+    public function __construct(private readonly PedidoService $pedidoService) {}
+
     public function index(Request $request): AnonymousResourceCollection
     {
         $pedidos = Pedido::with(['cliente', 'detalles.producto'])
             ->where('user_id', $request->user()->id)
+            ->filtrar($request->query())
             ->latest()
             ->paginate(10);
 
@@ -29,50 +31,30 @@ class PedidoController extends Controller
     {
         $datos = $request->validated();
 
-        $pedido = DB::transaction(function () use ($datos, $request) {
-            $pedido = Pedido::create([
-                'cliente_id' => $datos['cliente_id'],
-                'user_id' => $request->user()->id,
-                'estado' => 'pendiente',
-                'total_cop' => 0,
-            ]);
-
-            $total = 0;
-
-            foreach ($datos['items'] as $item) {
-                $producto = Producto::lockForUpdate()->findOrFail($item['producto_id']);
-
-                if ($producto->stock < $item['cantidad']) {
-                    abort(422, "Stock insuficiente de {$producto->nombre}");
-                }
-
-                $producto->decrement('stock', $item['cantidad']);
-
-                $pedido->detalles()->create([
-                    'producto_id' => $producto->id,
-                    'cantidad' => $item['cantidad'],
-                    'precio_unitario' => $producto->precio_cop,
-                ]);
-
-                $total += $producto->precio_cop * $item['cantidad'];
-            }
-
-            $pedido->update(['total_cop' => $total]);
-
-            return $pedido->load(['cliente', 'detalles.producto']);
-        });
+        $pedido = $this->pedidoService->crearPedido(
+            clienteId: (int) $datos['cliente_id'],
+            vendedorId: (int) $request->user()->id,
+            items: $datos['items'],
+        );
 
         return (new PedidoResource($pedido))
             ->response()
             ->setStatusCode(201);
     }
 
-    public function cambiarEstado(CambiarEstadoPedidoRequest $request, Pedido $pedido): PedidoResource
+    public function cambiarEstado(CambiarEstadoPedidoRequest $request, Pedido $pedido): PedidoResource|JsonResponse
     {
-        $pedido->update([
-            'estado' => $request->validated('estado'),
-        ]);
+        if ($pedido->user_id !== $request->user()->id) {
+            return response()->json([
+                'mensaje' => 'No tienes permiso para modificar un pedido de otro vendedor.',
+            ], 403);
+        }
 
-        return new PedidoResource($pedido->load(['cliente', 'detalles.producto']));
+        $pedido = $this->pedidoService->cambiarEstado(
+            $pedido,
+            (string) $request->validated('estado'),
+        );
+
+        return new PedidoResource($pedido);
     }
 }

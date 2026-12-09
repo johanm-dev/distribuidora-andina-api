@@ -74,12 +74,14 @@
           { "key": "Authorization", "value": "Bearer {{token}}" }
         ],
         "url": {
-          "raw": "{{base_url}}/api/v1/productos?buscar=Café&precio_max=30000",
+          "raw": "{{base_url}}/api/v1/productos?buscar=Café&precio_max=30000&solo_con_stock=1&orden=precio_asc",
           "host": ["{{base_url}}"],
           "path": ["api", "v1", "productos"],
           "query": [
             { "key": "buscar", "value": "Café" },
-            { "key": "precio_max", "value": "30000" }
+            { "key": "precio_max", "value": "30000" },
+            { "key": "solo_con_stock", "value": "1" },
+            { "key": "orden", "value": "precio_asc" }
           ]
         }
       }

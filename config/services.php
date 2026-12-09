@@ -39,4 +39,8 @@ return [
         'url' => env('API_TRM_URL'),
     ],
 
+    'colombia' => [
+        'url' => env('API_COLOMBIA_URL'),
+    ],
+
 ];

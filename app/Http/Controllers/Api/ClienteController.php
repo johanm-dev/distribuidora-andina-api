@@ -7,13 +7,18 @@ use App\Http\Requests\StoreClienteRequest;
 use App\Http\Resources\ClienteResource;
 use App\Models\Cliente;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class ClienteController extends Controller
 {
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
-        return ClienteResource::collection(Cliente::orderBy('nombre')->paginate(10));
+        $clientes = Cliente::query()
+            ->filtrar($request->query())
+            ->paginate(10);
+
+        return ClienteResource::collection($clientes);
     }
 
     public function store(StoreClienteRequest $request): JsonResponse

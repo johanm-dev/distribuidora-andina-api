@@ -41,7 +41,7 @@ class TrmService
             $datos = $respuesta->json();
             $registro = is_array($datos) ? ($datos[0] ?? null) : null;
 
-            if (! is_array($registro) || ! isset($registro['valor'])) {
+            if (! is_array($registro) || ! isset($registro['valor']) || (float) $registro['valor'] <= 0) {
                 return null;
             }
 
@@ -56,5 +56,19 @@ class TrmService
         } catch (Throwable) {
             return null;
         }
+    }
+
+    /**
+     * Convierte un monto en COP a USD usando la TRM consultada.
+     *
+     * @param  array{valor: float, vigencia: string}|null  $trm
+     */
+    public function convertirAUsd(float $cop, ?array $trm): ?float
+    {
+        if (! $trm || $trm['valor'] <= 0) {
+            return null;
+        }
+
+        return round($cop / $trm['valor'], 2);
     }
 }

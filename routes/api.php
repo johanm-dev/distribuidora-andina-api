@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ClienteController;
+use App\Http\Controllers\Api\GeoController;
 use App\Http\Controllers\Api\PedidoController;
 use App\Http\Controllers\Api\ProductoController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,12 @@ Route::get('/estado', function () {
 });
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:20,1');
+
+Route::prefix('geo')->middleware('throttle:60,1')->group(function () {
+    Route::get('/departamentos', [GeoController::class, 'departamentos']);
+    Route::get('/departamentos/{departmentId}/ciudades', [GeoController::class, 'ciudades'])
+        ->whereNumber('departmentId');
+});
 
 // Rutas versionadas y protegidas con Sanctum + límite de peticiones
 Route::prefix('v1')->middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {

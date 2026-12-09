@@ -16,20 +16,11 @@ class ProductoController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
     {
-        $query = Producto::query()->orderBy('id');
+        $productos = Producto::query()
+            ->filtrar($request->query())
+            ->paginate(10);
 
-        if ($buscar = $request->query('buscar')) {
-            $query->where(function ($q) use ($buscar) {
-                $q->where('nombre', 'like', "%{$buscar}%")
-                  ->orWhere('sku', 'like', "%{$buscar}%");
-            });
-        }
-
-        if ($request->filled('precio_max')) {
-            $query->where('precio_cop', '<=', (float) $request->query('precio_max'));
-        }
-
-        return ProductoResource::collection($query->paginate(10));
+        return ProductoResource::collection($productos);
     }
 
     public function store(StoreProductoRequest $request): JsonResponse
@@ -53,8 +44,14 @@ class ProductoController extends Controller
         return new ProductoResource($producto);
     }
 
-    public function destroy(Producto $producto): Response
+    public function destroy(Producto $producto): Response|JsonResponse
     {
+        if ($producto->detalles()->exists()) {
+            return response()->json([
+                'mensaje' => 'No se puede eliminar un producto que ya tiene pedidos registrados. Desactívalo enviando activo=false.',
+            ], 422);
+        }
+
         $producto->delete();
 
         return response()->noContent();
