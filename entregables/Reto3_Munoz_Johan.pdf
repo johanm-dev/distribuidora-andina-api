@@ -4,13 +4,13 @@
 3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj
 5 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >> endobj
-6 0 obj << /Length 3052 >> stream
+6 0 obj << /Length 3030 >> stream
 BT /F2 16 Tf 0.070 0.140 0.280 rg 50 745 Td (Reto 3: Seguridad con Sanctum y Cierre en GitHub) Tj ET
 BT /F2 11 Tf 0.100 0.100 0.100 rg 50 725 Td (Aprendiz: Johan Smith Mu\361oz Castiblanco) Tj ET
 BT /F1 10 Tf 0.350 0.380 0.430 rg 50 709 Td (Ficha: 3478023 \267 Programa: An\341lisis y Desarrollo de Software \(ADSO\)) Tj ET
 0.940 0.960 1.000 rg 0.230 0.510 0.960 RG 50 645 512 48 re B
 BT /F2 10 Tf 0.120 0.250 0.680 rg 65 675 Td (Enlace del repositorio en GitHub:) Tj ET
-BT /F1 10 Tf 0.120 0.250 0.680 rg 65 657 Td ([PENDIENTE: Pegar aqu\355 la URL de tu repositorio cuando lo subas a GitHub]) Tj ET
+BT /F2 11 Tf 0.120 0.250 0.680 rg 65 657 Td (https://github.com/johanm-dev/distribuidora-andina-api) Tj ET
 BT /F2 12 Tf 0.100 0.100 0.100 rg 50 615 Td (Resumen de seguridad y buenas pr\341cticas aplicadas:) Tj ET
 BT /F1 10 Tf 0.100 0.100 0.100 rg 55 592 Td (1. Autenticaci\363n por tokens con Laravel Sanctum \(trait HasApiTokens en modelo User\).) Tj ET
 BT /F1 10 Tf 0.100 0.100 0.100 rg 55 572 Td (2. Ruta p\372blica POST /api/login que valida credenciales y entrega el token Bearer.) Tj ET
@@ -42,5 +42,5 @@ xref
 0000000450 00000 n 
 trailer << /Size 7 /Root 1 0 R >>
 startxref
-3554
+3532
 %%EOF

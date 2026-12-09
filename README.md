@@ -25,7 +25,7 @@ Sistema backend y panel web en Laravel para la gestión de inventario, clientes 
 
 1. Clonar el repositorio y entrar a la carpeta:
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
+   git clone https://github.com/johanm-dev/distribuidora-andina-api.git
    cd distribuidora-andina-api
    ```
 2. Instalar dependencias:
